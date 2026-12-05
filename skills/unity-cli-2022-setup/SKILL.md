@@ -13,7 +13,7 @@ description: 为 Unity 2022 工程接入 Unity CLI，或修复 CLI 与目标 Edi
 
 ## 接入或适配 Pipeline
 
-1. 先根据连接结果和实际导入信息判断原因。Editor 尚未打开、导入未完成和包兼容问题分别按实际状态处理。需要安装或替换包时，优先用与目标环境匹配且可用于该工程的现成适配包。[已验收的版本组合](https://github.com/elaina42ash/unity-pipeline-2022-compat#已验收的版本)
+1. 先根据连接结果和实际导入信息判断原因。Editor 尚未打开、导入未完成和包兼容问题分别按实际状态处理。需要安装或替换包时，查阅兼容性记录。按平台、Editor 和 CLI 版本匹配已验收的组合，优先复用可以获取且适合目标工程的适配包。[已验收的版本组合](https://github.com/elaina42ash/unity-pipeline-2022-compat/blob/main/COMPATIBILITY.md)
 2. 缺少可用的适配包时，参考已验收的版本组合，从 Unity Registry 获取 `com.unity.pipeline` 官方包作为适配基线。工程已有的官方包源码也可以作为基线。
 3. 需要嵌入时，把包内容放到目标工程的 `Packages/com.unity.pipeline`。目录缺失时创建它，并确认 `package.json` 直接位于该目录，包名为 `com.unity.pipeline`，原有 `.meta` 文件随包保留。若工程已有嵌入包，先了解其中的项目适配，再按确认范围修复或替换。[Unity 嵌入包说明](https://docs.unity3d.com/2022.3/Documentation/Manual/upm-embed.html)
 4. 等待目标 Editor 导入。按工程规则取得本轮导入结果，结合目标 Editor 版本和包依赖，修复实际遇到的兼容问题。由用户执行的刷新、编译及诊断步骤，以用户提供的结果为依据继续适配。
@@ -27,5 +27,7 @@ unity command --project-path "<目标 Unity 工程绝对路径>"
 ```
 
 CLI 能列出目标 Editor 提供的命令，即完成连接验收。若卡在安装、导入、启动或授权步骤，说明实际状态和继续所需的条件。交付时记录目标 Unity 版本、Pipeline 来源和版本、CLI 版本、连接结果以及待用户验证的事项。
+
+用户希望贡献验收结果时，按表格格式整理实际验证过的版本组合与适配来源。按其授权准备或提交 PR。[贡献方式](https://github.com/elaina42ash/unity-pipeline-2022-compat/blob/main/COMPATIBILITY.md#贡献验收记录)
 
 接入完成后的 Editor 操作可使用 Unity 官方技能。[Unity Pipeline Skill](https://github.com/Unity-Technologies/skills/blob/main/skills/unity-pipeline/SKILL.md)
